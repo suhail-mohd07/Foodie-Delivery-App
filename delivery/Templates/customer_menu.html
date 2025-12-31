@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ restaurant.name }} Menu</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="table-page">
+
+<div class="table-container">
+    <h3>{{ restaurant.name }} 🍽️ Menu</h3>
+
+    <!-- GO TO CART -->
+    <a href="{% url 'view_cart' username %}" style="margin-bottom:20px;" class="cart-btn">
+        🛒 Go to Cart
+    </a>
+
+    <table class="restaurant-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Picture</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Type</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itemList %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>
+                    <img src="{{ item.picture }}">
+                </td>
+                <td>{{ item.description }}</td>
+                <td>₹ {{ item.price }}</td>
+                <td>
+                    {% if item.vegeterian %}
+                        <span style="color:#00ff7f;font-weight:bold;">🟢 Veg</span>
+                    {% else %}
+                        <span style="color:#ff4d4d;font-weight:bold;">🔴 Non-Veg</span>
+                    {% endif %}
+                </td>
+
+                <!-- ADD TO CART -->
+                <td>
+                    <form action="{% url 'add_to_cart' item.id username %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" style="padding:6px 14px;font-size:13px;">
+                            ➕ Add
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No items available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'customer_restaurants' username %}">⬅ Back to Restaurants</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <body class="table-page">
+    <!-- show current menu -->
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Item name</th>
+          <th>Picture</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Is veg/</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in itemList %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>
+            <img src="{{ item.picture }}" />
+          </td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.price }}</td>
+          <td>{{ item.vegeterian }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- add food item (form) -->
+    <!-- add food item (form) -->
+    <div class="menu-form">
+      <h2>Add Menu Item</h2>
+
+      <form action="{% url 'update_menu' restaurant.id %}" method="post">
+        {% csrf_token %}
+
+        <label>Item Name</label>
+        <input type="text" name="name" required />
+
+        <label>Description</label>
+        <textarea name="description"></textarea>
+
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" required />
+
+        <div class="radio-group">
+          <span>Food Type</span>
+
+          <label>
+            <input type="radio" name="vegeterian" value="true" required />
+            Vegetarian
+          </label>
+
+          <label>
+            <input type="radio" name="vegeterian" value="false" />
+            Non-Vegetarian
+          </label>
+        </div>
+
+        <label>Image URL</label>
+        <input type="url" name="picture" />
+
+        <button type="submit">Add Item</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Successful</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="auth-page">
+
+<div class="container">
+    <h2>Payment Successful 🎉</h2>
+
+    <p>
+        Your order has been placed successfully.
+        <br><br>
+        Thank you <strong>{{ username }}</strong> for using <strong>Foodie</strong> 🍔
+        <br>
+        Your order will be delivered to:
+        <br>
+        <strong>{{ address }}</strong>
+    </p>
+
+    <a href="{% url 'customer_restaurants' username %}">
+    🏠 Go Back to Home
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Restaurant</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="table-page">
+
+<div class="table-container">
+    <h3>Restaurants 🍽️</h3>
+
+    <table class="restaurant-table">
+        <thead>
+            <tr>
+                <th>Restaurant name</th>
+                <th>Picture</th>
+                <th>Cuisine</th>
+                <th>Rating</th>
+                <th>Operations</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in restaurantList %}
+            <tr>
+                <td>{{ r.name }}</td>
+                <td>
+                    <img src="{{ r.picture }}">
+                </td>
+                <td>{{ r.cuisine }}</td>
+                <td>{{ r.rating }}</td>
+                <td class="actions">
+                    <a href="{% url 'open_update_restaurant' r.id %}">Update Restaurant Info</a>
+                    <a href="{% url 'delete_restaurant' r.id %}">Delete</a>
+                    <a href="{% url 'open_update_menu' r.id %}">Update Menu</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

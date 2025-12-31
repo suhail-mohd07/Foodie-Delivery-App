@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Restaurant</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="auth-page">
+
+<div class="container">
+    <h3>Add New Restaurant 🍽️</h3>
+
+    <form action="{% url 'add_restaurant' %}" method="post">
+        {% csrf_token %}
+
+        <label>Restaurant Name</label>
+        <input type="text" name="name" required />
+
+        <label>Picture URL</label>
+        <input type="text" name="picture" />
+
+        <label>Cuisine</label>
+        <input type="text" name="cuisine" required />
+
+        <label>Rating</label>
+        <input type="number" name="rating" min="0" max="5" step="0.5" required />
+
+        <button type="submit">Add Restaurant</button>
+    </form>
+</div>
+
+</body>
+</html>

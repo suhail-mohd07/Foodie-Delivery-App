@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Checkout</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+
+  <body class="table-page">
+    <div class="table-container">
+      <h2>🧾 Checkout</h2>
+
+      <table class="restaurant-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.qty }}</td>
+            <td>₹ {{ item.price }}</td>
+            <td>₹ {{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 20px">Total Payable: ₹ {{ total_amount }}</h3>
+
+      <br />
+
+      <div class="checkout-actions">
+        <button id="rzp-button" class="checkout-btn">
+          💳 Pay & Place Order
+        </button>
+      </div>
+
+      <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    </div>
+
+    <script>
+      var options = {
+        key: "{{ razorpay_key }}",
+        amount: "{{ total_amount|floatformat:2 }}",
+        currency: "INR",
+        name: "Foodie",
+        description: "Order Payment",
+        order_id: "{{ order_id }}",
+        handler: function (response) {
+          window.location.href = "{% url 'payment_success' username %}";
+        },
+      };
+
+      var rzp1 = new Razorpay(options);
+      document.getElementById("rzp-button").onclick = function (e) {
+        rzp1.open();
+        e.preventDefault();
+      };
+    </script>
+  </body>
+</html>

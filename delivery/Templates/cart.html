@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="table-page">
+
+<div class="table-container">
+    <a href="{% url 'customer_restaurants' username %}" class="back-link">← Continue Shopping</a>
+
+    <h2>🛒 Your Cart</h2>
+
+    {% if cart %}
+    <table class="restaurant-table">
+        <tr>
+            <th>Item</th>
+            <th>Image</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        {% for key, item in cart.items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td><img src="{{ item.picture }}"></td>
+            <td>{{ item.qty }}</td>
+            <td>₹ {{ item.price }}</td>
+            <td>₹ {{ item.price|floatformat:2|add:"0"|floatformat }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total Amount: ₹ {{ total }}</h3>
+
+    {% else %}
+        <p>Your cart is empty</p>
+    {% endif %}
+
+    <a href="{% url 'checkout' username %}" class="checkout-btn">Proceed to Checkout</a>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="table-page">
+
+<div class="success-box">
+    <h2>🎉 Order Placed Successfully!</h2>
+
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Total Amount:</strong> ₹ {{ order.total_amount }}</p>
+
+    <h3>Items Ordered</h3>
+
+    <table class="restaurant-table">
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.qty }}</td>
+            <td>₹ {{ item.price }}</td>
+            <td>₹ {{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'customer_restaurants' username %}" class="view-btn">
+        ⬅ Back to Restaurants
+    </a>
+</div>
+
+</body>
+</html>
